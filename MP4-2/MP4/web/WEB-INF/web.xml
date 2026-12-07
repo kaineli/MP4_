@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
+    
+    <!--MyContextListener-->
+    <listener>
+        <description>ServletContextListener</description>
+        <listener-class>listeners.MyContextListener</listener-class>
+    </listener>
+    
+    <!--LoginServlet-->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>controllers.LoginServlet</servlet-class>
+        <init-param>
+            <param-name>username</param-name>
+            <param-value>bookLover123</param-value>
+        </init-param>
+        <init-param>
+            <param-name>password</param-name>
+            <param-value>uniquePassword</param-value>
+        </init-param>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/LoginServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!--LogoutServlet-->
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>controllers.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!--BookServlet-->
+    <servlet>
+        <servlet-name>BookServlet</servlet-name>
+        <servlet-class>controllers.BookServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookServlet</servlet-name>
+        <url-pattern>/BookServlet</url-pattern>
+    </servlet-mapping>
+    
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+    
+    <!--Welcome Files-->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>userHome.jsp</welcome-file>
+        <welcome-file>guestHome.jsp</welcome-file>
+    </welcome-file-list>
+    
+    <!--Errors-->
+    <error-page>
+        <error-code>401</error-code>
+        <location>/errors/error401.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/errors/error403.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/errors/error404.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>exceptions.BookNotFoundException</exception-type>
+        <location>/errors/errorBookNotFound.jsp</location>
+    </error-page>
+</web-app>
